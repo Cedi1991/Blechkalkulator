@@ -286,20 +286,23 @@
         </a>
       </div>
 
-      <!-- App Hero Screenshot Frame (Dynamic Switch DE / EN) -->
-      <div
+      <!-- App Hero Screenshot Carousel (Interactive Slider v1.0.9) -->
+      <div id="hero-carousel"
         class="mt-16 rounded-2xl border border-slate-800 bg-slate-900/60 p-2 sm:p-3 shadow-2xl backdrop-blur-xl glow-cyan">
-        <div class="flex items-center justify-between border-b border-slate-800 px-4 py-3 bg-slate-950/80 rounded-t-xl">
-          <div class="flex items-center gap-2">
-            <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
-            <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
-            <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
-            <span class="text-xs text-slate-400 ml-2 font-mono" data-i18n="hero_app_title">Blechkalkulator Pro v1.0.9
-              [Schnittdaten-Sync aktiv]</span>
+        <div class="flex items-center justify-between border-b border-slate-800 px-4 py-3 bg-slate-950/80 rounded-t-xl gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-3 h-3 rounded-full bg-rose-500/80 shrink-0"></span>
+            <span class="w-3 h-3 rounded-full bg-amber-500/80 shrink-0"></span>
+            <span class="w-3 h-3 rounded-full bg-emerald-500/80 shrink-0"></span>
+            <span id="hero-slide-title" class="text-xs text-slate-300 ml-2 font-mono truncate">Blechkalkulator Pro v1.0.9 – Live-Kalkulation</span>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 shrink-0">
+            <span id="hero-slide-counter"
+              class="text-[11px] px-2.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 font-mono">
+              1 / 5
+            </span>
             <span
-              class="text-xs px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-mono">
+              class="hidden sm:inline-flex items-center text-xs px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-mono">
               <i class="fa-solid fa-check-circle mr-1"></i> <span data-i18n="hero_sync_badge">Auto-Sync aktiv</span>
             </span>
             <span id="hero-lang-badge"
@@ -308,10 +311,70 @@
             </span>
           </div>
         </div>
-        <div class="relative overflow-hidden rounded-b-xl bg-slate-950">
-          <img id="hero-img" src="assets/calc_de.png" alt="Blechkalkulator Pro Live Calculation"
-            class="w-full h-auto object-cover rounded-b-xl border-t border-slate-900 img-fade">
+
+        <!-- Slide Image Viewport -->
+        <div id="hero-slider-stage" class="relative overflow-hidden bg-slate-950 group">
+          <img id="hero-img" src="assets/calc_v109.jpg" alt="Blechkalkulator Pro Screenshot"
+            class="w-full h-auto object-cover border-t border-slate-900 img-fade select-none cursor-zoom-in"
+            onclick="openImageLightbox(this.src, document.getElementById('hero-slide-caption').innerText)">
+
+          <!-- Prev Button -->
+          <button type="button" onclick="prevHeroSlide()" aria-label="Vorheriges Bild"
+            class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-slate-950/75 hover:bg-cyan-500 text-white hover:text-slate-950 border border-slate-700/80 backdrop-blur-md flex items-center justify-center transition shadow-xl opacity-85 sm:opacity-0 sm:group-hover:opacity-100">
+            <i class="fa-solid fa-chevron-left text-sm"></i>
+          </button>
+
+          <!-- Next Button -->
+          <button type="button" onclick="nextHeroSlide()" aria-label="Nächstes Bild"
+            class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-slate-950/75 hover:bg-cyan-500 text-white hover:text-slate-950 border border-slate-700/80 backdrop-blur-md flex items-center justify-center transition shadow-xl opacity-85 sm:opacity-0 sm:group-hover:opacity-100">
+            <i class="fa-solid fa-chevron-right text-sm"></i>
+          </button>
+
+          <!-- Zoom Icon -->
+          <button type="button" onclick="openImageLightbox(document.getElementById('hero-img').src, document.getElementById('hero-slide-caption').innerText)" aria-label="Bild vergrößern"
+            class="absolute top-3 right-3 px-2.5 py-1.5 rounded-lg bg-slate-950/75 hover:bg-slate-900 text-slate-300 hover:text-cyan-400 border border-slate-700/80 backdrop-blur-md text-xs flex items-center gap-1.5 transition opacity-80 sm:opacity-0 sm:group-hover:opacity-100">
+            <i class="fa-solid fa-expand text-[11px]"></i>
+            <span data-i18n="slider_zoom">Zoom</span>
+          </button>
         </div>
+
+        <!-- Caption & Dots Bar -->
+        <div class="px-4 py-3 bg-slate-950/90 border-t border-slate-800/80 rounded-b-xl flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p id="hero-slide-caption" class="text-xs sm:text-sm text-slate-300 text-center sm:text-left font-medium">
+            Live-Kalkulation mit automatischem OMAX® MAKE Sync, DXF-Dateiname und Warenkorb-Übergabe
+          </p>
+          <div id="hero-dots" class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="goToHeroSlide(0)" class="w-6 h-2 rounded-full bg-cyan-400 transition-all" aria-label="Slide 1"></button>
+            <button type="button" onclick="goToHeroSlide(1)" class="w-2 h-2 rounded-full bg-slate-700 hover:bg-slate-500 transition-all" aria-label="Slide 2"></button>
+            <button type="button" onclick="goToHeroSlide(2)" class="w-2 h-2 rounded-full bg-slate-700 hover:bg-slate-500 transition-all" aria-label="Slide 3"></button>
+            <button type="button" onclick="goToHeroSlide(3)" class="w-2 h-2 rounded-full bg-slate-700 hover:bg-slate-500 transition-all" aria-label="Slide 4"></button>
+            <button type="button" onclick="goToHeroSlide(4)" class="w-2 h-2 rounded-full bg-slate-700 hover:bg-slate-500 transition-all" aria-label="Slide 5"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Slide Selector Pills -->
+      <div class="mt-5 flex flex-wrap items-center justify-center gap-2">
+        <button type="button" id="hero-pill-0" onclick="goToHeroSlide(0)"
+          class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition flex items-center gap-1.5 bg-cyan-500/15 text-cyan-300 border-cyan-500/40">
+          <i class="fa-solid fa-calculator"></i> <span data-i18n="slide_tab_0">Live-Kalkulation</span>
+        </button>
+        <button type="button" id="hero-pill-1" onclick="goToHeroSlide(1)"
+          class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition flex items-center gap-1.5 bg-slate-900 text-slate-400 border-slate-800 hover:text-white">
+          <i class="fa-solid fa-window-restore"></i> <span data-i18n="slide_tab_1">OMAX® Mini-HUD</span>
+        </button>
+        <button type="button" id="hero-pill-2" onclick="goToHeroSlide(2)"
+          class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition flex items-center gap-1.5 bg-slate-900 text-slate-400 border-slate-800 hover:text-white">
+          <i class="fa-solid fa-cart-shopping"></i> <span data-i18n="slide_tab_2">Angebots-Warenkorb</span>
+        </button>
+        <button type="button" id="hero-pill-3" onclick="goToHeroSlide(3)"
+          class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition flex items-center gap-1.5 bg-slate-900 text-slate-400 border-slate-800 hover:text-white">
+          <i class="fa-solid fa-clock-rotate-left"></i> <span data-i18n="slide_tab_3">Kalkulations-Historie</span>
+        </button>
+        <button type="button" id="hero-pill-4" onclick="goToHeroSlide(4)"
+          class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition flex items-center gap-1.5 bg-slate-900 text-slate-400 border-slate-800 hover:text-white">
+          <i class="fa-solid fa-cubes"></i> <span data-i18n="slide_tab_4">Werkstoffdatenbank</span>
+        </button>
       </div>
     </div>
   </section>
@@ -465,8 +528,9 @@
         <div class="lg:col-span-7">
           <div
             class="rounded-2xl border border-slate-800 bg-slate-900/80 p-2 shadow-2xl hover:border-slate-700 transition">
-            <img id="feat1-img" src="assets/calc_de.png" alt="Blechkalkulator Pro Preiskalkulation"
-              class="w-full h-auto rounded-xl shadow-lg img-fade">
+            <img id="feat1-img" src="assets/calc_v109.jpg" alt="Blechkalkulator Pro Preiskalkulation"
+              class="w-full h-auto rounded-xl shadow-lg img-fade cursor-zoom-in"
+              onclick="openImageLightbox(this.src, document.querySelector('[data-i18n=feat1_title]').innerText)">
           </div>
         </div>
       </div>
@@ -528,7 +592,7 @@
       </div>
 
       <!-- Feature Showcase 3: Always-on-Top Mini-Overlay HUD (v1.0.9) -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-24">
         <div class="lg:col-span-5 space-y-6">
           <div
             class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-amber-500/10 text-amber-400 border border-amber-500/20 text-xs font-semibold">
@@ -582,7 +646,8 @@
             <div class="relative overflow-hidden rounded-xl bg-slate-950">
               <img id="feat3-img" src="assets/omax_overlay_hud.jpg"
                 alt="Blechkalkulator Pro Always-on-Top Mini Overlay über OMAX MAKE"
-                class="w-full h-auto rounded-xl shadow-lg">
+                class="w-full h-auto rounded-xl shadow-lg cursor-zoom-in"
+                onclick="openImageLightbox(this.src, document.querySelector('[data-i18n=feat3_img_caption]').innerText)">
               <div
                 class="mt-2 px-3 py-2 rounded-lg bg-slate-950/90 border border-slate-800/80 flex items-center justify-between gap-2 text-[11px] text-slate-400">
                 <span class="flex items-center gap-2">
@@ -592,6 +657,95 @@
                 <span class="font-mono text-cyan-400 font-semibold shrink-0">v1.0.9</span>
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature Showcase 4: Angebots-Warenkorb & Kalkulations-Historie (Interactive 2-Slide Showcase) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 order-2 lg:order-1">
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-2 shadow-2xl hover:border-cyan-500/40 transition glow-cyan">
+            <!-- Mini Tab Switcher Bar -->
+            <div class="flex items-center justify-between gap-2 px-2 py-2 bg-slate-950/90 rounded-t-xl border-b border-slate-800">
+              <div class="flex items-center gap-1.5">
+                <button type="button" id="f4-tab-0" onclick="setFeat4Slide(0)"
+                  class="px-3 py-1 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+                  <i class="fa-solid fa-cart-shopping"></i> <span data-i18n="feat4_tab_cart">Warenkorb</span>
+                </button>
+                <button type="button" id="f4-tab-1" onclick="setFeat4Slide(1)"
+                  class="px-3 py-1 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 text-slate-400 hover:text-white border border-transparent">
+                  <i class="fa-solid fa-clock-rotate-left"></i> <span data-i18n="feat4_tab_hist">Historie / Archiv</span>
+                </button>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="toggleFeat4Slide()" aria-label="Vorheriges Bild"
+                  class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition text-xs">
+                  <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button type="button" onclick="toggleFeat4Slide()" aria-label="Nächstes Bild"
+                  class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition text-xs">
+                  <i class="fa-solid fa-chevron-right"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="relative overflow-hidden rounded-b-xl bg-slate-950">
+              <img id="feat4-img" src="assets/cart_v109.png"
+                alt="Blechkalkulator Pro Angebots-Warenkorb & Kalkulations-Historie"
+                class="w-full h-auto rounded-b-xl shadow-lg img-fade cursor-zoom-in"
+                onclick="openImageLightbox(this.src, document.getElementById('feat4-caption').innerText)">
+              <div class="mt-2 px-3 py-2 rounded-lg bg-slate-950/90 border border-slate-800/80 flex items-center justify-between gap-2 text-[11px] text-slate-400">
+                <span id="feat4-caption">Angebots-Warenkorb: Mehrere DXF-/ORD-Positionen sammeln & Gesamtangebot mit 1 Klick kopieren</span>
+                <span id="feat4-counter" class="font-mono text-cyan-400 font-semibold shrink-0">1 / 2</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-6 order-1 lg:order-2">
+          <div
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-purple-500/10 text-purple-400 border border-purple-500/20 text-xs font-semibold">
+            <i class="fa-solid fa-cart-plus"></i> <span data-i18n="feat4_badge">Neu: Warenkorb & Archiv</span>
+          </div>
+          <h3 class="text-2xl sm:text-3xl font-bold text-white leading-tight" data-i18n="feat4_title">
+            Mehrere DXF-Positionen sammeln & frühere Angebote sofort wiederfinden
+          </h3>
+          <p class="text-slate-400 text-sm leading-relaxed" data-i18n="feat4_desc">
+            Kombinieren Sie komplette Kundenanfragen mit mehreren Blechstärken oder Teilen in einem Sammelangebot – und greifen Sie in der durchsuchbaren Historie jederzeit auf vergangene Kalkulationen zurück.
+          </p>
+
+          <ul class="space-y-3 text-sm text-slate-300">
+            <li class="flex items-start gap-3">
+              <div
+                class="w-5 h-5 rounded-full bg-purple-500/20 text-purple-400 flex items-center justify-center text-xs mt-0.5 shrink-0">
+                <i class="fa-solid fa-check"></i></div>
+              <span data-i18n-html="feat4_point1"><strong>Immer mit DXF-/ORD-Dateiname:</strong> Jede Position trägt automatisch den exakten Zeichnungsnamen bis ins fertige Sammelangebot.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <div
+                class="w-5 h-5 rounded-full bg-purple-500/20 text-purple-400 flex items-center justify-center text-xs mt-0.5 shrink-0">
+                <i class="fa-solid fa-check"></i></div>
+              <span data-i18n-html="feat4_point2"><strong>Summenbildung auf einen Blick:</strong> Gesamtsumme (Netto/Brutto), Gesamtgewicht (kg/lbs) & Gesamtschnittzeit über alle Positionen.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <div
+                class="w-5 h-5 rounded-full bg-purple-500/20 text-purple-400 flex items-center justify-center text-xs mt-0.5 shrink-0">
+                <i class="fa-solid fa-check"></i></div>
+              <span data-i18n-html="feat4_point3"><strong>Kalkulations-Historie („Zuletzt berechnet“):</strong> Automatisches Archiv mit Suche nach Dateiname, Werkstoff oder Kundennotiz.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <div
+                class="w-5 h-5 rounded-full bg-purple-500/20 text-purple-400 flex items-center justify-center text-xs mt-0.5 shrink-0">
+                <i class="fa-solid fa-check"></i></div>
+              <span data-i18n-html="feat4_point4"><strong>1-Klick-Wiederherstellung:</strong> Vergangene Aufträge samt Parametern sofort zurück in den Kalkulator oder Warenkorb laden.</span>
+            </li>
+          </ul>
+
+          <div class="pt-2">
+            <a href="#demo" data-i18n-html="feat4_link"
+              class="text-purple-400 hover:text-purple-300 font-semibold text-sm inline-flex items-center gap-2">
+              Jetzt kostenlos testen <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
           </div>
         </div>
       </div>
@@ -1178,6 +1332,20 @@
     </div>
   </footer>
 
+  <!-- Lightbox Modal for Screenshot Zoom -->
+  <div id="lightbox-modal" class="modal fixed inset-0 z-50 items-center justify-center p-4 sm:p-8" onclick="closeImageLightbox(event)">
+    <div class="relative max-w-6xl w-full bg-slate-900 border border-slate-700 rounded-2xl p-2 sm:p-3 shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between px-3 py-2 border-b border-slate-800 mb-2">
+        <span id="lightbox-caption" class="text-xs sm:text-sm font-semibold text-slate-200 truncate"></span>
+        <button type="button" onclick="closeImageLightbox()"
+          class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-rose-500/20 text-slate-300 hover:text-rose-400 flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <img id="lightbox-img" src="" alt="Screenshot Zoom" class="w-full h-auto max-h-[82vh] object-contain rounded-xl bg-slate-950">
+    </div>
+  </div>
+
   <!-- Multilingual Dictionary & Client Script -->
   <script>
     const I18N_DATA = {
@@ -1235,6 +1403,22 @@
         feat3_point4: "<strong>1-Klick-Kopie & Abschaltbar:</strong> Angebot direkt kopieren oder Mini-HUD jederzeit in den Einstellungen an-/ausschalten.",
         feat3_link: 'Jetzt im eigenen Betrieb testen <i class="fa-solid fa-arrow-right text-xs"></i>',
         feat3_img_caption: "Praxisansicht: OMAX® MAKE mit aktivem Blechkalkulator Pro Mini-Overlay (unten rechts)",
+        feat4_tab_cart: "Warenkorb",
+        feat4_tab_hist: "Historie / Archiv",
+        feat4_badge: "Neu: Warenkorb & Archiv",
+        feat4_title: "Mehrere DXF-Positionen sammeln & frühere Angebote sofort wiederfinden",
+        feat4_desc: "Kombinieren Sie komplette Kundenanfragen mit mehreren Blechstärken oder Teilen in einem Sammelangebot – und greifen Sie in der durchsuchbaren Historie jederzeit auf vergangene Kalkulationen zurück.",
+        feat4_point1: "<strong>Immer mit DXF-/ORD-Dateiname:</strong> Jede Position trägt automatisch den exakten Zeichnungsnamen bis ins fertige Sammelangebot.",
+        feat4_point2: "<strong>Summenbildung auf einen Blick:</strong> Gesamtsumme (Netto/Brutto), Gesamtgewicht (kg/lbs) & Gesamtschnittzeit über alle Positionen.",
+        feat4_point3: "<strong>Kalkulations-Historie („Zuletzt berechnet“):</strong> Automatisches Archiv mit Suche nach Dateiname, Werkstoff oder Kundennotiz.",
+        feat4_point4: "<strong>1-Klick-Wiederherstellung:</strong> Vergangene Aufträge samt Parametern sofort zurück in den Kalkulator oder Warenkorb laden.",
+        feat4_link: 'Jetzt kostenlos testen <i class="fa-solid fa-arrow-right text-xs"></i>',
+        slider_zoom: "Zoom",
+        slide_tab_0: "Live-Kalkulation",
+        slide_tab_1: "OMAX® Mini-HUD",
+        slide_tab_2: "Angebots-Warenkorb",
+        slide_tab_3: "Kalkulations-Historie",
+        slide_tab_4: "Werkstoffdatenbank",
         omax_badge: "Schnittdaten-Live-Bridge",
         omax_sec_title: "Schnittstellen-Erfassung kompatibel mit OMAX® MAKE",
         omax_sec_subtitle: "Sobald in OMAX MAKE ein Teil geladen oder der Maschinensatz angepasst wird, kann Blechkalkulator Pro die Schnittdaten im Hintergrund in Echtzeit auslesen.",
@@ -1408,6 +1592,22 @@
         feat3_point4: "<strong>1-Click Copy & Toggleable:</strong> Copy quotes straight to clipboard or enable/disable the HUD anytime in settings.",
         feat3_link: 'Test in your own shop <i class="fa-solid fa-arrow-right text-xs"></i>',
         feat3_img_caption: "In action: OMAX® MAKE running full screen with active Blechkalkulator Pro Mini Overlay (bottom right)",
+        feat4_tab_cart: "Quote Cart",
+        feat4_tab_hist: "History / Archive",
+        feat4_badge: "New: Cart & Archive",
+        feat4_title: "Collect Multiple DXF Parts & Restore Past Quotes Instantly",
+        feat4_desc: "Bundle multi-part customer inquiries across different gauges in one combined quote — and search past calculations anytime in your local archive.",
+        feat4_point1: "<strong>Always With DXF/ORD Filename:</strong> Every position automatically retains the exact part filename into the final batch quote.",
+        feat4_point2: "<strong>Instant Batch Totals:</strong> Grand total (net/gross), total weight (kg/lbs) & total cutting time across all items.",
+        feat4_point3: "<strong>Calculation History:</strong> Automatic offline archive searchable by filename, material, or customer note.",
+        feat4_point4: "<strong>1-Click Restore:</strong> Reload any past job with all parameters straight back into the calculator or Quote Cart.",
+        feat4_link: 'Start free trial <i class="fa-solid fa-arrow-right text-xs"></i>',
+        slider_zoom: "Zoom",
+        slide_tab_0: "Live Calculation",
+        slide_tab_1: "OMAX® Mini HUD",
+        slide_tab_2: "Quote Cart",
+        slide_tab_3: "History & Archive",
+        slide_tab_4: "Materials Database",
         omax_badge: "Cutting Data Live Bridge",
         omax_sec_title: "Cutting Data Integration Compatible with OMAX® MAKE",
         omax_sec_subtitle: "When a drawing is loaded or hourly rates are modified in OMAX MAKE, Blechkalkulator Pro can extract cutting parameters seamlessly in the background.",
@@ -1542,20 +1742,22 @@
         enBtn.className = "px-2.5 py-1 rounded-md transition flex items-center gap-1.5 text-slate-400 hover:text-white";
         document.getElementById('hero-lang-badge').innerText = "🇩🇪 DE";
 
-        // Switch screenshots to German versions
-        document.getElementById('hero-img').src = "assets/calc_de.png";
-        document.getElementById('feat1-img').src = "assets/calc_de.png";
+        // Switch module screenshots to German versions
+        document.getElementById('feat1-img').src = "assets/calc_v109.jpg";
         document.getElementById('feat2-img').src = "assets/materials_de.png";
       } else {
         enBtn.className = "px-2.5 py-1 rounded-md transition flex items-center gap-1.5 bg-cyan-500/20 text-cyan-400";
         deBtn.className = "px-2.5 py-1 rounded-md transition flex items-center gap-1.5 text-slate-400 hover:text-white";
         document.getElementById('hero-lang-badge').innerText = "🇬🇧 EN";
 
-        // Switch screenshots to English versions
-        document.getElementById('hero-img').src = "assets/calc_en.png";
+        // Switch module screenshots to English versions
         document.getElementById('feat1-img').src = "assets/calc_en.png";
         document.getElementById('feat2-img').src = "assets/materials_en.png";
       }
+
+      // Refresh sliders for selected language
+      if (typeof renderHeroSlide === 'function') renderHeroSlide();
+      if (typeof renderFeat4Slide === 'function') renderFeat4Slide();
 
       // Apply text translations
       const dict = I18N_DATA[lang];
@@ -1714,10 +1916,198 @@
       if (menu) menu.classList.toggle('hidden');
     }
 
-    // Initialize saved language preference if any
+    // ==========================================
+    // HERO & FEATURE SCREENSHOT CAROUSELS
+    // ==========================================
+    const HERO_SLIDES = [
+      {
+        src_de: "assets/calc_v109.jpg",
+        src_en: "assets/calc_v109.jpg",
+        title_de: "Blechkalkulator Pro v1.0.9 – Live-Kalkulation & OMAX® Sync",
+        title_en: "Blechkalkulator Pro v1.0.9 – Live Calculation & OMAX® Sync",
+        caption_de: "Live-Kalkulation mit automatischem OMAX® MAKE Sync, DXF-Dateiname und direkter Warenkorb-Übergabe.",
+        caption_en: "Live quotation view with real-time OMAX® MAKE sync, DXF filename tracking, and 1-click cart export."
+      },
+      {
+        src_de: "assets/omax_overlay_hud.jpg",
+        src_en: "assets/omax_overlay_hud.jpg",
+        title_de: "Blechkalkulator Pro v1.0.9 – Always-on-Top Mini-Overlay (HUD)",
+        title_en: "Blechkalkulator Pro v1.0.9 – Always-on-Top Mini Overlay (HUD)",
+        caption_de: "Schwebt nach dem Minimieren stets über OMAX® MAKE: Preise, Gewicht (kg) & 1-Klick-Kopieren ohne Fensterwechsel.",
+        caption_en: "Floats above OMAX® MAKE when minimized: live pricing, material weight (kg/lbs), and 1-click copy."
+      },
+      {
+        src_de: "assets/cart_v109.png",
+        src_en: "assets/cart_v109.png",
+        title_de: "Blechkalkulator Pro v1.0.9 – Angebots-Warenkorb (Sammelangebot)",
+        title_en: "Blechkalkulator Pro v1.0.9 – Quote Cart (Multi-Position Quote)",
+        caption_de: "Mehrere DXF-/ORD-Teile für einen Kunden sammeln und komplettes Sammelangebot samt Gesamtgewicht kopieren.",
+        caption_en: "Collect multiple DXF/ORD parts for a customer and copy the complete batch quote including total weight."
+      },
+      {
+        src_de: "assets/history_v109.jpg",
+        src_en: "assets/history_v109.jpg",
+        title_de: "Blechkalkulator Pro v1.0.9 – Kalkulations-Historie & Archiv",
+        title_en: "Blechkalkulator Pro v1.0.9 – Calculation History & Archive",
+        caption_de: "Alle kopierten und aus OMAX® synchronisierten Teile lokal archiviert, durchsuchbar und mit 1 Klick wiederherstellbar.",
+        caption_en: "Every copied or OMAX® synced job saved locally – searchable and restorable back into the calculator in 1 click."
+      },
+      {
+        src_de: "assets/materials_de.png",
+        src_en: "assets/materials_en.png",
+        title_de: "Blechkalkulator Pro v1.0.9 – Werkstoff- & Preisdatenbank",
+        title_en: "Blechkalkulator Pro v1.0.9 – Materials & Pricing Database",
+        caption_de: "Eigene Metalle, Dichten und Kilopreise je Blechstärke 100% offline pflegen und sichern.",
+        caption_en: "Manage custom metals, densities, and sheet prices per gauge 100% offline on your PC."
+      }
+    ];
+
+    let heroSlideIdx = 0;
+    let heroAutoTimer = null;
+
+    function renderHeroSlide() {
+      const slide = HERO_SLIDES[heroSlideIdx];
+      if (!slide) return;
+      const isEn = currentLang === 'en';
+      const img = document.getElementById('hero-img');
+      const titleEl = document.getElementById('hero-slide-title');
+      const capEl = document.getElementById('hero-slide-caption');
+      const cntEl = document.getElementById('hero-slide-counter');
+
+      if (img) {
+        img.style.opacity = '0.6';
+        img.src = isEn ? slide.src_en : slide.src_de;
+        setTimeout(() => { img.style.opacity = '1'; }, 80);
+      }
+      if (titleEl) titleEl.innerText = isEn ? slide.title_en : slide.title_de;
+      if (capEl) capEl.innerText = isEn ? slide.caption_en : slide.caption_de;
+      if (cntEl) cntEl.innerText = `${heroSlideIdx + 1} / ${HERO_SLIDES.length}`;
+
+      // Update dots
+      const dots = document.querySelectorAll('#hero-dots button');
+      dots.forEach((d, i) => {
+        d.className = i === heroSlideIdx
+          ? "w-6 h-2 rounded-full bg-cyan-400 transition-all"
+          : "w-2 h-2 rounded-full bg-slate-700 hover:bg-slate-500 transition-all";
+      });
+
+      // Update pills
+      HERO_SLIDES.forEach((_, i) => {
+        const pill = document.getElementById(`hero-pill-${i}`);
+        if (!pill) return;
+        pill.className = i === heroSlideIdx
+          ? "px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition flex items-center gap-1.5 bg-cyan-500/15 text-cyan-300 border-cyan-500/40 shadow-sm"
+          : "px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition flex items-center gap-1.5 bg-slate-900 text-slate-400 border-slate-800 hover:text-white";
+      });
+    }
+
+    function goToHeroSlide(idx, userTriggered = true) {
+      heroSlideIdx = (idx + HERO_SLIDES.length) % HERO_SLIDES.length;
+      renderHeroSlide();
+      if (userTriggered) resetHeroAutoPlay();
+    }
+
+    function nextHeroSlide() {
+      goToHeroSlide(heroSlideIdx + 1, true);
+    }
+
+    function prevHeroSlide() {
+      goToHeroSlide(heroSlideIdx - 1, true);
+    }
+
+    function resetHeroAutoPlay() {
+      if (heroAutoTimer) clearInterval(heroAutoTimer);
+      heroAutoTimer = setInterval(() => {
+        goToHeroSlide(heroSlideIdx + 1, false);
+      }, 6500);
+    }
+
+    // Feature 4 Mini-Carousel (Cart <-> History)
+    const FEAT4_SLIDES = [
+      {
+        src: "assets/cart_v109.png",
+        cap_de: "Angebots-Warenkorb: Mehrere DXF-/ORD-Positionen sammeln & Gesamtangebot mit 1 Klick kopieren",
+        cap_en: "Quote Cart: Collect multiple DXF/ORD parts & copy complete multi-line quote with 1 click"
+      },
+      {
+        src: "assets/history_v109.jpg",
+        cap_de: "Kalkulations-Historie: Durchsuchbares Archiv aller berechneten & aus OMAX® synchronisierten Teile",
+        cap_en: "Calculation History: Searchable local archive of all calculated & OMAX® synced parts"
+      }
+    ];
+    let feat4SlideIdx = 0;
+
+    function renderFeat4Slide() {
+      const s = FEAT4_SLIDES[feat4SlideIdx];
+      const isEn = currentLang === 'en';
+      const img = document.getElementById('feat4-img');
+      const cap = document.getElementById('feat4-caption');
+      const cnt = document.getElementById('feat4-counter');
+      if (img) img.src = s.src;
+      if (cap) cap.innerText = isEn ? s.cap_en : s.cap_de;
+      if (cnt) cnt.innerText = `${feat4SlideIdx + 1} / ${FEAT4_SLIDES.length}`;
+
+      [0, 1].forEach(i => {
+        const btn = document.getElementById(`f4-tab-${i}`);
+        if (!btn) return;
+        btn.className = i === feat4SlideIdx
+          ? "px-3 py-1 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 bg-cyan-500/20 text-cyan-300 border border-cyan-500/30"
+          : "px-3 py-1 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 text-slate-400 hover:text-white border border-transparent";
+      });
+    }
+
+    function setFeat4Slide(idx) {
+      feat4SlideIdx = idx % FEAT4_SLIDES.length;
+      renderFeat4Slide();
+    }
+
+    function toggleFeat4Slide() {
+      feat4SlideIdx = (feat4SlideIdx + 1) % FEAT4_SLIDES.length;
+      renderFeat4Slide();
+    }
+
+    // Lightbox Zoom
+    function openImageLightbox(src, caption) {
+      const modal = document.getElementById('lightbox-modal');
+      const img = document.getElementById('lightbox-img');
+      const cap = document.getElementById('lightbox-caption');
+      if (modal && img) {
+        img.src = src;
+        if (cap) cap.innerText = caption || '';
+        modal.classList.add('active');
+      }
+    }
+
+    function closeImageLightbox(e) {
+      const modal = document.getElementById('lightbox-modal');
+      if (modal) modal.classList.remove('active');
+    }
+
+    // Initialize saved language preference, carousels & touch swipe
     document.addEventListener('DOMContentLoaded', () => {
       const saved = localStorage.getItem('site_lang') || 'de';
       setLanguage(saved);
+      resetHeroAutoPlay();
+
+      const carousel = document.getElementById('hero-carousel');
+      const stage = document.getElementById('hero-slider-stage');
+      if (carousel) {
+        carousel.addEventListener('mouseenter', () => { if (heroAutoTimer) clearInterval(heroAutoTimer); });
+        carousel.addEventListener('mouseleave', () => { resetHeroAutoPlay(); });
+      }
+      if (stage) {
+        let touchStartX = 0;
+        stage.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+        stage.addEventListener('touchend', (e) => {
+          const dx = e.changedTouches[0].screenX - touchStartX;
+          if (Math.abs(dx) > 40) {
+            if (dx < 0) nextHeroSlide(); else prevHeroSlide();
+          }
+        }, { passive: true });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeImageLightbox();
+      });
     });
   </script>
 </body>
