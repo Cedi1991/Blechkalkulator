@@ -259,7 +259,7 @@
       <div
         class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-xs font-medium text-slate-300 mb-8 shadow-inner">
         <span class="flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span data-i18n="hero_badge">Automatische Schnittdaten-Übernahme (kompatibel mit OMAX® MAKE & DXF)</span>
+        <span data-i18n="hero_badge">Neu in v1.0.9: OMAX® MAKE Live-Sync, Mini-Overlay (HUD) & Gewichtsanzeige</span>
       </div>
 
       <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white mb-6 leading-tight"
@@ -270,8 +270,7 @@
 
       <p class="text-lg sm:text-xl text-slate-300 max-w-3xl mx-auto mb-10 leading-relaxed font-normal"
         data-i18n="hero_subtitle">
-        Die blitzschnelle Desktop-Lösung für Lohnfertiger & Wasserstrahlschneider. Automatische DXF-Pfaderkennung, 100%
-        präzise Schneidzeit-Übernahme und 1-Klick-Angebote für ERP oder E-Mail.
+        Die blitzschnelle Desktop-Lösung für Lohnfertiger & Wasserstrahlschneider. Automatische OMAX® MAKE Schnittdaten-Übernahme, Always-on-Top Mini-Overlay, Live-Materialgewicht (kg/lbs) und 1-Klick-Angebote.
       </p>
 
       <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -397,6 +396,7 @@
 
   <!-- Screenshots & Feature Deep Dive -->
   <section id="screenshots" class="py-24">
+    <div id="features" class="relative -top-24"></div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-20">
         <span class="text-xs font-semibold uppercase tracking-wider text-cyan-400" data-i18n="section_live_badge">Live
@@ -428,8 +428,8 @@
               <div
                 class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs mt-0.5">
                 <i class="fa-solid fa-check"></i></div>
-              <span data-i18n-html="feat1_point1"><strong>Getrennte Ausweisung:</strong> Material-Rohblechpreis und
-                Wasserstrahl-Schnittkosten separat im Blick.</span>
+              <span data-i18n-html="feat1_point1"><strong>Getrennte Ausweisung & Gewicht:</strong> Rohblechpreis,
+                Wasserstrahl-Schnittkosten und Materialverbrauch (kg / lbs) auf einen Blick.</span>
             </li>
             <li class="flex items-start gap-3">
               <div
@@ -472,7 +472,7 @@
       </div>
 
       <!-- Feature Showcase 2: Werkstoffe & Stärken -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-24">
         <div class="lg:col-span-7 order-2 lg:order-1">
           <div
             class="rounded-2xl border border-slate-800 bg-slate-900/80 p-2 shadow-2xl hover:border-slate-700 transition">
@@ -526,6 +526,75 @@
           </div>
         </div>
       </div>
+
+      <!-- Feature Showcase 3: Always-on-Top Mini-Overlay HUD (v1.0.9) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-5 space-y-6">
+          <div
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-amber-500/10 text-amber-400 border border-amber-500/20 text-xs font-semibold">
+            <i class="fa-solid fa-window-restore"></i> <span data-i18n="feat3_badge">Neu in v1.0.9: Always-on-Top Mini-HUD</span>
+          </div>
+          <h3 class="text-2xl sm:text-3xl font-bold text-white leading-tight" data-i18n="feat3_title">
+            Live-Preise & Gewicht direkt über OMAX® MAKE – ohne Fensterwechsel
+          </h3>
+          <p class="text-slate-400 text-sm leading-relaxed" data-i18n="feat3_desc">
+            Sobald Sie das Hauptprogramm minimieren, erscheint automatisch ein kompaktes, stets im Vordergrund stehendes Overlay-Fenster direkt über Ihrer OMAX® MAKE Oberfläche.
+          </p>
+
+          <ul class="space-y-3 text-sm text-slate-300">
+            <li class="flex items-start gap-3">
+              <div
+                class="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-xs mt-0.5 shrink-0">
+                <i class="fa-solid fa-check"></i></div>
+              <span data-i18n-html="feat3_point1"><strong>Sofort-Überblick:</strong> Gesamtpreis (Netto/Brutto), Einzelpreis, Material- & Schnittkosten sowie Schnittzeit in Echtzeit.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <div
+                class="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-xs mt-0.5 shrink-0">
+                <i class="fa-solid fa-check"></i></div>
+              <span data-i18n-html="feat3_point2"><strong>Materialverbrauch in kg / lbs:</strong> Exakte Live-Anzeige des Materialgewichts (Gesamt & pro Stück) direkt im Overlay.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <div
+                class="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-xs mt-0.5 shrink-0">
+                <i class="fa-solid fa-check"></i></div>
+              <span data-i18n-html="feat3_point3"><strong>Frei skalierbar & speicherbar:</strong> Fenstergröße und Position beliebig per Maus anpassen – wird dauerhaft gespeichert.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <div
+                class="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-xs mt-0.5 shrink-0">
+                <i class="fa-solid fa-check"></i></div>
+              <span data-i18n-html="feat3_point4"><strong>1-Klick-Kopie & Abschaltbar:</strong> Angebot direkt kopieren oder Mini-HUD jederzeit in den Einstellungen an-/ausschalten.</span>
+            </li>
+          </ul>
+
+          <div class="pt-2">
+            <a href="#demo" data-i18n-html="feat3_link"
+              class="text-amber-400 hover:text-amber-300 font-semibold text-sm inline-flex items-center gap-2">
+              Jetzt im eigenen Betrieb testen <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div
+            class="rounded-2xl border border-slate-800 bg-slate-900/80 p-2 shadow-2xl hover:border-cyan-500/40 transition glow-cyan">
+            <div class="relative overflow-hidden rounded-xl bg-slate-950">
+              <img id="feat3-img" src="assets/omax_overlay_hud.jpg"
+                alt="Blechkalkulator Pro Always-on-Top Mini Overlay über OMAX MAKE"
+                class="w-full h-auto rounded-xl shadow-lg">
+              <div
+                class="mt-2 px-3 py-2 rounded-lg bg-slate-950/90 border border-slate-800/80 flex items-center justify-between gap-2 text-[11px] text-slate-400">
+                <span class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+                  <span data-i18n="feat3_img_caption">Praxisansicht: OMAX® MAKE mit aktivem Blechkalkulator Pro Mini-Overlay (unten rechts)</span>
+                </span>
+                <span class="font-mono text-cyan-400 font-semibold shrink-0">v1.0.9</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -545,7 +614,7 @@
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 hover:border-cyan-500/40 transition">
           <div
             class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center text-xl mb-4">
@@ -564,10 +633,20 @@
             class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl mb-4">
             <i class="fa-solid fa-stopwatch"></i>
           </div>
-          <h4 class="text-lg font-bold text-white mb-2" data-i18n="omax_card2_title">Exakte Maschinenkosten</h4>
+          <h4 class="text-lg font-bold text-white mb-2" data-i18n="omax_card2_title">Exakte Maschinenkosten & Gewicht</h4>
           <p class="text-sm text-slate-400 leading-relaxed" data-i18n="omax_card2_desc">
-            Liest den tatsächlichen Maschinen-Stundensatz und die kalkulierte Schnittzeit direkt aus den
-            Schnittdaten-Präferenzen ohne manuelle Tippfehler.
+            Liest den tatsächlichen Maschinen-Stundensatz und die Schnittzeit direkt aus und berechnet sofort das Materialgewicht in kg / lbs.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 hover:border-amber-500/40 transition">
+          <div
+            class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-window-restore"></i>
+          </div>
+          <h4 class="text-lg font-bold text-white mb-2" data-i18n="omax_card4_title">Always-on-Top Mini-HUD</h4>
+          <p class="text-sm text-slate-400 leading-relaxed" data-i18n="omax_card4_desc">
+            Minimieren Sie das Hauptfenster und behalten Sie Preise, Schnittzeit und Gewicht per schwebendem Kompaktfenster direkt über OMAX® MAKE im Blick.
           </p>
         </div>
 
@@ -626,19 +705,19 @@
               <td class="p-4 font-medium" data-i18n="comp_r3_feat">Einarbeitungszeit</td>
               <td class="p-4 text-slate-400" data-i18n="comp_r3_excel">Komplizierte Formeln</td>
               <td class="p-4 text-slate-400" data-i18n="comp_r3_erp">Mehrtägige Schulung</td>
-              <td class="p-4 font-bold text-emerald-400 bg-cyan-950/20">Sofort intuitiv (0 Min.)</td>
+              <td class="p-4 font-bold text-emerald-400 bg-cyan-950/20" data-i18n="comp_r3_pro">Sofort intuitiv (0 Min.)</td>
             </tr>
             <tr>
               <td class="p-4 font-medium" data-i18n="comp_r4_feat">Datenschutz & Datenhaltung</td>
               <td class="p-4 text-slate-400" data-i18n="comp_r4_excel">Lokal</td>
               <td class="p-4 text-slate-400" data-i18n="comp_r4_erp">Oft Fremd-Cloud</td>
-              <td class="p-4 font-bold text-emerald-400 bg-cyan-950/20">100% Offline-First</td>
+              <td class="p-4 font-bold text-emerald-400 bg-cyan-950/20" data-i18n="comp_r4_pro">100% Offline-First</td>
             </tr>
             <tr>
               <td class="p-4 font-medium" data-i18n="comp_r5_feat">Preis / Lizenzmodell</td>
               <td class="p-4 text-slate-400" data-i18n="comp_r5_excel">Office-Abonnement</td>
               <td class="p-4 text-slate-400" data-i18n="comp_r5_erp">5.000 € – 25.000 € + Mtl.</td>
-              <td class="p-4 font-bold text-cyan-400 bg-cyan-950/20"><a href="#pricing" class="underline hover:text-cyan-300">1.299 € Einmalkauf</a></td>
+              <td class="p-4 font-bold text-cyan-400 bg-cyan-950/20"><a href="#pricing" class="underline hover:text-cyan-300" data-i18n="comp_r5_pro">1.299 € Einmalkauf</a></td>
             </tr>
           </tbody>
         </table>
@@ -709,6 +788,10 @@
                 <i class="fa-solid fa-check text-emerald-400 mt-0.5"></i>
                 <span data-i18n-html="plan_trial_f5">Keine Zahlungsdaten oder Kreditkarte nötig</span>
               </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-check text-emerald-400 mt-0.5"></i>
+                <span data-i18n-html="plan_trial_f6">Inkl. <strong>Always-on-Top Mini-HUD</strong> & Gewicht (kg/lbs)</span>
+              </li>
             </ul>
           </div>
 
@@ -765,6 +848,10 @@
               <li class="flex items-start gap-2.5">
                 <i class="fa-solid fa-circle-check text-cyan-400 mt-0.5"></i>
                 <span data-i18n-html="plan_single_f6"><strong>Klassischer B2B-Kauf auf Rechnung</strong> (ordnungsgemäße Firmenrechnung)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-circle-check text-cyan-400 mt-0.5"></i>
+                <span data-i18n-html="plan_single_f7">Inkl. <strong>Always-on-Top Mini-HUD</strong> & Live-Gewicht</span>
               </li>
             </ul>
           </div>
@@ -1103,9 +1190,9 @@
         nav_pricing: "Preise",
         nav_faq: "FAQ",
         nav_cta: "Kostenlos testen",
-        hero_badge: "Automatische Schnittdaten-Übernahme (kompatibel mit OMAX® MAKE & DXF)",
+        hero_badge: "Neu in v1.0.9: OMAX® MAKE Live-Sync, Mini-Overlay (HUD) & Gewichtsanzeige",
         hero_title: 'Wasserstrahl-Angebote in <br class="hidden sm:inline"><span class="gradient-text">5 Sekunden statt 15 Minuten.</span>',
-        hero_subtitle: "Die blitzschnelle Desktop-Lösung für Lohnfertiger & Wasserstrahlschneider. Automatische DXF-Pfaderkennung, 100% präzise Schneidzeit-Übernahme und 1-Klick-Angebote für ERP oder E-Mail.",
+        hero_subtitle: "Die blitzschnelle Desktop-Lösung für Lohnfertiger & Wasserstrahlschneider. Automatische OMAX® MAKE Schnittdaten-Übernahme, Always-on-Top Mini-Overlay, Live-Materialgewicht (kg/lbs) und 1-Klick-Angebote.",
         hero_cta_primary: "Demo & Preisangebot anfordern",
         hero_cta_secondary: "Produktvideo ansehen",
         hero_app_title: "Blechkalkulator Pro v1.0.9 [Schnittdaten-Sync aktiv]",
@@ -1127,7 +1214,7 @@
         feat1_badge: "Modul 1: Live-Kalkulation",
         feat1_title: "Präzise Preisfindung mit Pfad- & Rohblech-Erkennung",
         feat1_desc: "Blechkalkulator Pro erfasst millimetergenau den realen Werkzeugbahn-Fahrbereich (inklusive Tool-Offset und Einstichfahnen kompatibler CNC-/Wasserstrahl-Dateien) und rechnet den optimalen Rohblech-Zuschnitt automatisch aus.",
-        feat1_point1: "<strong>Getrennte Ausweisung:</strong> Material-Rohblechpreis und Wasserstrahl-Schnittkosten separat im Blick.",
+        feat1_point1: "<strong>Getrennte Ausweisung & Gewicht:</strong> Rohblechpreis, Wasserstrahl-Schnittkosten und Materialverbrauch (kg / lbs) auf einen Blick.",
         feat1_point2: "<strong>Schnell-Randzuschläge:</strong> 1-Klick-Chips für +5 mm, +10 mm, +15 mm oder +20 mm Verschnitt.",
         feat1_point3: "<strong>Flexible Gewinnmargen:</strong> Proportionale Aufschläge per Knopfdruck oder Freitext.",
         feat1_point4: "<strong>Zweisprachig (DE / EN):</strong> Blitzschnelle Umschaltung für internationale Kundenangebote.",
@@ -1139,13 +1226,24 @@
         feat2_point2: "<strong>Inline-Preispflege:</strong> Preise direkt in der Tabelle anpassen und per Klick speichern.",
         feat2_point3: "<strong>100% Offline-Gesichert:</strong> Lokale Datenspeicherung – deine sensiblen Einkaufspreise verlassen niemals deinen PC.",
         feat2_link: 'Unverbindlich ausprobieren <i class="fa-solid fa-arrow-right text-xs"></i>',
+        feat3_badge: "Neu in v1.0.9: Always-on-Top Mini-HUD",
+        feat3_title: "Live-Preise & Gewicht direkt über OMAX® MAKE – ohne Fensterwechsel",
+        feat3_desc: "Sobald Sie das Hauptprogramm minimieren, erscheint automatisch ein kompaktes, stets im Vordergrund stehendes Overlay-Fenster direkt über Ihrer OMAX® MAKE Oberfläche.",
+        feat3_point1: "<strong>Sofort-Überblick:</strong> Gesamtpreis (Netto/Brutto), Einzelpreis, Material- & Schnittkosten sowie Schnittzeit in Echtzeit.",
+        feat3_point2: "<strong>Materialverbrauch in kg / lbs:</strong> Exakte Live-Anzeige des Materialgewichts (Gesamt & pro Stück) direkt im Overlay.",
+        feat3_point3: "<strong>Frei skalierbar & speicherbar:</strong> Fenstergröße und Position beliebig per Maus anpassen – wird dauerhaft gespeichert.",
+        feat3_point4: "<strong>1-Klick-Kopie & Abschaltbar:</strong> Angebot direkt kopieren oder Mini-HUD jederzeit in den Einstellungen an-/ausschalten.",
+        feat3_link: 'Jetzt im eigenen Betrieb testen <i class="fa-solid fa-arrow-right text-xs"></i>',
+        feat3_img_caption: "Praxisansicht: OMAX® MAKE mit aktivem Blechkalkulator Pro Mini-Overlay (unten rechts)",
         omax_badge: "Schnittdaten-Live-Bridge",
         omax_sec_title: "Schnittstellen-Erfassung kompatibel mit OMAX® MAKE",
         omax_sec_subtitle: "Sobald in OMAX MAKE ein Teil geladen oder der Maschinensatz angepasst wird, kann Blechkalkulator Pro die Schnittdaten im Hintergrund in Echtzeit auslesen.",
         omax_card1_title: "Automatisches ORD / DXF Auslesen",
         omax_card1_desc: "Erkennt automatisch die geöffnete Zeichnung und liest Schnittlänge, Einstiche und Qualitätsstufen (Q1–Q5) fehlerfrei aus.",
-        omax_card2_title: "Exakte Maschinenkosten",
-        omax_card2_desc: "Liest den tatsächlichen Maschinen-Stundensatz und die kalkulierte Schnittzeit direkt aus den Schnittdaten-Präferenzen ohne manuelle Tippfehler.",
+        omax_card2_title: "Exakte Maschinenkosten & Gewicht",
+        omax_card2_desc: "Liest den tatsächlichen Maschinen-Stundensatz und die Schnittzeit direkt aus und berechnet sofort das Materialgewicht in kg / lbs.",
+        omax_card4_title: "Always-on-Top Mini-HUD",
+        omax_card4_desc: "Minimieren Sie das Hauptfenster und behalten Sie Preise, Schnittzeit und Gewicht per schwebendem Kompaktfenster direkt über OMAX® MAKE im Blick.",
         omax_card3_title: "1-Klick Text & Zwischenablage",
         omax_card3_desc: "Kopiert formatierte Angebotspositionen (ausführlich oder kompakt) direkt in die Zwischenablage für Ihr ERP-System, E-Mail oder Word.",
         comp_title: "Warum Lohnfertiger umsteigen",
@@ -1187,6 +1285,7 @@
         plan_trial_f3: "Kompatibel mit OMAX® MAKE Schnittdaten",
         plan_trial_f4: "Eigene Werkstoff- & Preisdatenbank",
         plan_trial_f5: "Keine Zahlungsdaten oder Kreditkarte nötig",
+        plan_trial_f6: "Inkl. <strong>Always-on-Top Mini-HUD</strong> & Gewicht (kg/lbs)",
         plan_trial_btn: '<span>Kostenlos testen</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>',
         plan_single_badge: '<i class="fa-solid fa-star"></i> Empfohlen für Lohnfertiger',
         plan_single_tag: "Dauerlizenz (Lifetime)",
@@ -1201,6 +1300,7 @@
         plan_single_f4: "<strong>Offline-Aktivierung:</strong> Hardware-gebundener Aktivierungsschlüssel",
         plan_single_f5: "Unbegrenzte Werkstoffe, Blechdicken & Währungen",
         plan_single_f6: "<strong>Klassischer B2B-Kauf auf Rechnung</strong> (ordnungsgemäße Firmenrechnung)",
+        plan_single_f7: "Inkl. <strong>Always-on-Top Mini-HUD</strong> & Live-Gewicht",
         plan_single_btn: '<i class="fa-solid fa-file-invoice-dollar"></i> <span>Auf Rechnung bestellen</span>',
         plan_multi_badge: "Firmen & Teams",
         plan_multi_title: "Team- & Mehrplatzlizenz",
@@ -1263,9 +1363,9 @@
         nav_pricing: "Pricing",
         nav_faq: "FAQ",
         nav_cta: "Free Trial",
-        hero_badge: "Automatic Cutting Data Import (Compatible with OMAX® MAKE & DXF)",
+        hero_badge: "New in v1.0.9: OMAX® MAKE Live-Sync, Mini Overlay (HUD) & Material Weight",
         hero_title: 'Waterjet Quotations in <br class="hidden sm:inline"><span class="gradient-text">5 Seconds instead of 15 Minutes.</span>',
-        hero_subtitle: "The ultra-fast desktop solution for job shops & waterjet cutters. Automatic DXF path detection, 100% accurate cut time import, and 1-click quote exports for ERP or email.",
+        hero_subtitle: "The ultra-fast desktop solution for job shops & waterjet cutters. Real-time OMAX® MAKE cutting data sync, Always-on-Top Mini Overlay, live material weight (kg/lbs), and 1-click quote exports.",
         hero_cta_primary: "Request Demo & Pricing",
         hero_cta_secondary: "Watch Product Video",
         hero_app_title: "Blechkalkulator Pro v1.0.9 [Cutting Data Sync Active]",
@@ -1287,7 +1387,7 @@
         feat1_badge: "Module 1: Live Calculation",
         feat1_title: "Accurate Pricing with Toolpath & Sheet Envelope Detection",
         feat1_desc: "Blechkalkulator Pro accurately detects toolpath boundaries (including tool offsets and lead-in travel from compatible waterjet files) and calculates optimal sheet margins automatically.",
-        feat1_point1: "<strong>Split Breakdown:</strong> Sheet raw material cost and waterjet cutting cost tracked separately.",
+        feat1_point1: "<strong>Split Breakdown & Weight:</strong> Raw sheet cost, waterjet cutting cost, and exact material weight (kg / lbs) tracked separately.",
         feat1_point2: "<strong>Quick Margin Presets:</strong> 1-click chips for +5 mm, +10 mm, +15 mm, or +20 mm sheet allowance.",
         feat1_point3: "<strong>Flexible Margins:</strong> Proportional markups per preset chip or custom percentage.",
         feat1_point4: "<strong>Bilingual (DE / EN):</strong> Instant switching for international customer quotations.",
@@ -1299,13 +1399,24 @@
         feat2_point2: "<strong>Inline Price Editing:</strong> Update sheet prices directly in the table with 1 click.",
         feat2_point3: "<strong>100% Offline-Secured:</strong> Local data storage — sensitive purchasing rates never leave your PC.",
         feat2_link: 'Try free trial version <i class="fa-solid fa-arrow-right text-xs"></i>',
+        feat3_badge: "New in v1.0.9: Always-on-Top Mini HUD",
+        feat3_title: "Live Prices & Weight Right Inside OMAX® MAKE – No Window Switching",
+        feat3_desc: "Whenever you minimize the main window, a sleek, always-on-top compact overlay automatically appears over your OMAX® MAKE workspace.",
+        feat3_point1: "<strong>Instant Overview:</strong> Total price (net/gross), unit price, material & cutting cost, plus runtime in real time.",
+        feat3_point2: "<strong>Material Weight (kg / lbs):</strong> Exact live readout of total and per-piece weight right in the overlay.",
+        feat3_point3: "<strong>Freely Resizable & Saved:</strong> Drag edges to resize and reposition with your mouse – remembered permanently.",
+        feat3_point4: "<strong>1-Click Copy & Toggleable:</strong> Copy quotes straight to clipboard or enable/disable the HUD anytime in settings.",
+        feat3_link: 'Test in your own shop <i class="fa-solid fa-arrow-right text-xs"></i>',
+        feat3_img_caption: "In action: OMAX® MAKE running full screen with active Blechkalkulator Pro Mini Overlay (bottom right)",
         omax_badge: "Cutting Data Live Bridge",
         omax_sec_title: "Cutting Data Integration Compatible with OMAX® MAKE",
         omax_sec_subtitle: "When a drawing is loaded or hourly rates are modified in OMAX MAKE, Blechkalkulator Pro can extract cutting parameters seamlessly in the background.",
         omax_card1_title: "Automatic ORD / DXF Extraction",
         omax_card1_desc: "Automatically extracts cut lengths, pierces, and quality levels (Q1–Q5) with zero typing errors.",
-        omax_card2_title: "Exact Machine Costing",
-        omax_card2_desc: "Extracts actual machine hourly rates and calculated cut times directly from cutting data preferences.",
+        omax_card2_title: "Exact Machine Cost & Weight",
+        omax_card2_desc: "Extracts actual machine hourly rates and cut times directly while calculating exact material weight in kg / lbs.",
+        omax_card4_title: "Always-on-Top Mini HUD",
+        omax_card4_desc: "Minimize the main app and keep live prices, cutting time, and weight floating above OMAX® MAKE at all times.",
         omax_card3_title: "1-Click Text & Clipboard",
         omax_card3_desc: "Copies formatted quote breakdowns (long quotation or compact text) directly into your clipboard for ERP, email, or Word.",
         comp_title: "Why Job Shops Switch",
@@ -1346,6 +1457,7 @@
         plan_trial_f3: "Compatible with OMAX® MAKE cutting data",
         plan_trial_f4: "Custom materials & pricing database",
         plan_trial_f5: "No payment details or credit card required",
+        plan_trial_f6: "Incl. <strong>Always-on-Top Mini HUD</strong> & Weight (kg/lbs)",
         plan_trial_btn: '<span>Start Free Trial</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>',
         plan_single_badge: '<i class="fa-solid fa-star"></i> Recommended for Job Shops',
         plan_single_tag: "Perpetual License (Lifetime)",
@@ -1360,6 +1472,7 @@
         plan_single_f4: "<strong>Offline activation:</strong> Hardware-locked activation key",
         plan_single_f5: "Unlimited custom materials, sheet gauges & currencies",
         plan_single_f6: "<strong>Classic B2B invoice</strong> with VAT ID & formal invoice",
+        plan_single_f7: "Incl. <strong>Always-on-Top Mini HUD</strong> & Live Weight",
         plan_single_btn: '<i class="fa-solid fa-file-invoice-dollar"></i> <span>Order on Invoice</span>',
         plan_multi_badge: "Companies & Teams",
         plan_multi_title: "Team & Multi-Seat License",
